@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>补课急救包 · 把一节课压缩成三句话</title>
+<meta name="description" content="把课件、笔记、教材段落贴进来，AI 用三句话讲人话、出五道题、批改，并记住你的薄弱点。">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩹</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">🩹</div>
+    <div>
+      <h1>补课急救包</h1>
+      <p>把一节课，压缩成三句话</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span id="modeBadge" class="badge">演示模式</span>
+    <button id="btnSettings" class="icon-btn" title="设置 API Key" aria-label="设置">⚙</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="card" id="stepInput">
+    <div class="step-tag">STEP 1 · 你缺的那节课</div>
+    <h2>把课件、笔记或教材段落贴进来</h2>
+    <textarea id="material" maxlength="6000" placeholder="把老师 PPT 上的那一节直接粘进来，或者把课本那两段拍照识别后贴进来。&#10;&#10;不用整理，乱一点也没关系。"></textarea>
+    <div class="row between wrap">
+      <div class="samples">
+        <span>没材料？试试：</span>
+        <button class="chip-btn" data-sample="calc">高数 · 导数</button>
+        <button class="chip-btn" data-sample="linalg">线代 · 矩阵乘法</button>
+        <button class="chip-btn" data-sample="english">四级 · 定语从句</button>
+      </div>
+      <span id="charCount" class="muted">0 字</span>
+    </div>
+    <p class="hint" id="modeHint"></p>
+    <div class="row end">
+      <button id="btnExplain" class="primary">先救我一下 →</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="stepLesson">
+    <div class="step-tag">STEP 2 · 三句话讲人话</div>
+    <div class="conclusion" id="conclusion"></div>
+    <ol class="lines" id="lines"></ol>
+    <div class="analogy">
+      <b>打个比方</b>
+      <p id="analogy"></p>
+    </div>
+    <div class="points-wrap">
+      <span class="muted small">这段材料里的知识点</span>
+      <div class="points" id="points"></div>
+    </div>
+    <div class="row end">
+      <button id="btnQuiz" class="primary">来考考我 →</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="stepQuiz">
+    <div class="step-tag">STEP 3 · 五道题，看看哪块漏了</div>
+    <div id="quizList"></div>
+    <div class="row end">
+      <button id="btnSubmit" class="primary">交卷</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="stepResult">
+    <div class="step-tag">STEP 4 · 批改结果</div>
+    <div class="score">
+      <div class="ring" id="ring"><span id="scoreNum">0</span></div>
+      <div class="score-words">
+        <h3 id="scoreTitle"></h3>
+        <p id="scoreDesc" class="muted"></p>
+      </div>
+    </div>
+    <div id="reviewList"></div>
+    <div class="weak-now" id="weakNow"></div>
+    <div class="row gap end">
+      <button id="btnCopy" class="ghost">复制复习小结</button>
+      <button id="btnRetry" class="primary">专攻薄弱点，再考一次</button>
+    </div>
+    <div class="row end">
+      <button id="btnRestart" class="link">换一份新材料</button>
+    </div>
+  </section>
+
+  <section class="card" id="weakPanel">
+    <div class="step-tag">你的薄弱点档案</div>
+    <p class="muted small" id="weakEmpty">还没有记录。答错过的知识点会记在这里，下次优先考你。</p>
+    <div id="weakList" class="weak-list"></div>
+    <div class="row between wrap" id="weakFoot">
+      <span class="muted small" id="historyText"></span>
+      <button id="btnClearWeak" class="link small">清空档案</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>杭电第二届 AIGC 应用创新大赛 · 赛题一作品原型</p>
+  <p class="muted small">演示模式内置样例，不联网；接入 DeepSeek API 后可处理任意材料。</p>
+</footer>
+
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-box">
+    <h3>接入 DeepSeek</h3>
+    <p class="muted small">填入你自己的 API Key（sk- 开头），只保存在本机浏览器里，不会上传到任何地方。没有 Key 也能用内置样例体验。</p>
+    <input id="keyInput" type="password" placeholder="sk-..." autocomplete="off">
+    <div class="row between wrap">
+      <a class="link small" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">去申请 Key ↗</a>
+      <span class="muted small">请求直达 api.deepseek.com</span>
+    </div>
+    <div class="row gap end">
+      <button id="btnClearKey" class="ghost">清除</button>
+      <button id="btnSaveKey" class="primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="assets/samples.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
